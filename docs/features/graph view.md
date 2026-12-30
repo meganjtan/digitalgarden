@@ -25,7 +25,7 @@ This adds an entry like this to your `quartz.config.yaml`:
 ```yaml title="quartz.config.yaml"
 plugins:
   - source: "@quartz-community/graph"
-    enabled: true
+    enabled: false
     layout:
       position: right
       priority: 10
@@ -49,7 +49,7 @@ For example, here's what the default configuration looks like:
 ```yaml title="quartz.config.yaml"
 plugins:
   - source: "@quartz-community/graph"
-    enabled: true
+    enabled: false
     options:
       localGraph:
         drag: true
