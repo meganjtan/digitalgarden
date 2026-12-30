@@ -235,7 +235,7 @@ describe("plugin commands with an extending config", () => {
       JSON.stringify({
         name: "site",
         version: "5.3.0",
-        dependencies: { "@quartz-community/graph": "^1", "@quartz-community/comments": "^1" },
+        dependencies: { "": "^1", "@quartz-community/comments": "^1" },
       }),
     )
     fs.writeFileSync(
@@ -244,7 +244,7 @@ describe("plugin commands with an extending config", () => {
         "configuration:",
         "  pageTitle: Default",
         "plugins:",
-        '  - source: "@quartz-community/graph"',
+        '  - source: ""',
         "    enabled: true",
         "    options: { depth: 1, scale: 2 }",
         '  - source: "@quartz-community/comments"',
@@ -257,7 +257,7 @@ describe("plugin commands with an extending config", () => {
       [
         "extends: default",
         "plugins:",
-        '  - source: "@quartz-community/graph"',
+        '  - source: ""',
         "    options: { depth: 3 }",
         "",
       ].join("\n"),
@@ -289,7 +289,7 @@ describe("plugin commands with an extending config", () => {
     assert.deepStrictEqual(data.plugins, [
       // the base sets both: null drops them from the merged options, so the plugin's defaults
       // apply (the user's own depth: 3 is gone too)
-      { source: "@quartz-community/graph", options: { depth: null, scale: null }, enabled: false },
+      { source: "", options: { depth: null, scale: null }, enabled: false },
       { source: "@quartz-community/comments", enabled: true },
     ])
   })

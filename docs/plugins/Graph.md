@@ -42,7 +42,7 @@ Both `localGraph` and `globalGraph` accept the following options:
 ### Default options
 
 ```yaml title="quartz.config.yaml"
-- source: "@quartz-community/graph"
+- source: ""
   enabled: true
   options:
     localGraph:
@@ -83,4 +83,4 @@ Both `localGraph` and `globalGraph` accept the following options:
 - Category: Component
 - Function name: `ExternalPlugin.Graph()`.
 - Source: [`quartz-community/graph`](https://github.com/quartz-community/graph)
-- Install: `npx quartz plugin add @quartz-community/graph` (included in the default configuration)
+- Install: `npx quartz plugin add ` (included in the default configuration)

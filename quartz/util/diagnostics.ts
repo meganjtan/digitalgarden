@@ -30,7 +30,7 @@ export interface Diagnostic {
 export interface PluginOrigin {
   /** Instance name (e.g. "LinkProcessing", "Links"). */
   name: string
-  /** Config source or package (e.g. "@quartz-community/graph", "github:me/plugin"); "built-in" for core. */
+  /** Config source or package (e.g. "", "github:me/plugin"); "built-in" for core. */
   source: string
   /** Manifest / package name used in messages (e.g. "graph"). */
   displayName: string

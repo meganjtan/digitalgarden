@@ -47,7 +47,7 @@ plugins:
     layout:
       position: left
       priority: 50
-  - source: "@quartz-community/graph"
+  - source: ""
     enabled: false
     layout:
       position: right

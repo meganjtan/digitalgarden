@@ -33,7 +33,7 @@ configuration:
   pageTitle: "My Site"
   baseUrl: example.com
 plugins:
-  - source: "@quartz-community/graph"
+  - source: ""
     enabled: true # turn off a default plugin
   - source: "@quartz-community/explorer"
     options:

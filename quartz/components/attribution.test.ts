@@ -15,7 +15,7 @@ const who = { plugin: "graph", component: "Graph" }
 
 describe("component attribution", () => {
   test("shortPluginName", () => {
-    assert.strictEqual(shortPluginName("@quartz-community/graph"), "graph")
+    assert.strictEqual(shortPluginName(""), "graph")
     assert.strictEqual(shortPluginName("github:someone/my-plugin#v2"), "my-plugin")
     assert.strictEqual(shortPluginName("footer"), "footer")
   })

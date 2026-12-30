@@ -127,7 +127,7 @@ describe("quartz info", () => {
           name: "graph",
           enabled: true,
           version: "2.0.0",
-          source: "@quartz-community/graph",
+          source: "",
           quartzVersion: ">=5.1.0",
           compatibility: "incompatible",
         },

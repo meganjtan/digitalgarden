@@ -96,7 +96,7 @@ configuration:
   pageTitle: My notes
   baseUrl: me.github.io/notes
 plugins:
-  - source: "@quartz-community/graph"
+  - source: ""
     enabled: true # turn off a default plugin
   - source: github:me/my-plugin # add one
     enabled: true
@@ -115,7 +115,7 @@ A full config without `extends` works too, but then changes to Quartz's defaults
       configuration:
         pageTitle: My notes
       plugins:
-        - source: "@quartz-community/graph"
+        - source: ""
           enabled: false
 ```
 

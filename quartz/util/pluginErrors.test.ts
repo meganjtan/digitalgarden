@@ -219,12 +219,12 @@ describe("plugin load failures", () => {
       "Error: boom",
       "    at load (node:internal/modules/esm/loader:1:1)",
       "    at file:///site/node_modules/unified/lib/index.js:5:1",
-      "    at init (file:///site/node_modules/@quartz-community/graph/dist/index.js:12:5)",
+      "    at init (file:///site/node_modules//dist/index.js:12:5)",
       "    at loadQuartzConfig (file:///site/quartz/plugins/loader/config-loader.ts:400:1)",
     ].join("\n")
     assert.strictEqual(
       firstPluginFrame(err),
-      "/site/node_modules/@quartz-community/graph/dist/index.js:12:5",
+      "/site/node_modules//dist/index.js:12:5",
     )
     assert.strictEqual(firstPluginFrame("not an error"), undefined)
   })
@@ -237,7 +237,7 @@ describe("plugin load failures", () => {
       area: "plugins",
       plugin: "graph",
       message: "graph@1.0.0 failed to load its entry module: boom",
-      hint: "at /x/graph/dist/index.js:1:7\nsource: @quartz-community/graph",
+      hint: "at /x/graph/dist/index.js:1:7\nsource: ",
     })
     recordDiagnostic({ severity: "warning", area: "config", message: "some warning" })
     assert.deepStrictEqual(knownProblemsFor({ name: "graph", displayName: "graph" }), [

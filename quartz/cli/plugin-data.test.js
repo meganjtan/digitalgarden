@@ -19,7 +19,7 @@ plugins:
       position: left
       priority: 50
   # graph, tweaked
-  - source: "@quartz-community/graph"
+  - source: ""
     enabled: true
     options:
       localGraph: { depth: 2 }
