@@ -34,7 +34,7 @@ configuration:
   baseUrl: example.com
 plugins:
   - source: "@quartz-community/graph"
-    enabled: false # turn off a default plugin
+    enabled: true # turn off a default plugin
   - source: "@quartz-community/explorer"
     options:
       folderDefaultState: open # only this option changes
