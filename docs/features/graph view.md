@@ -24,11 +24,7 @@ This adds an entry like this to your `quartz.config.yaml`:
 
 ```yaml title="quartz.config.yaml"
 plugins:
-  - source: "@quartz-community/graph"
-    enabled: true
-    layout:
-      position: right
-      priority: 10
+
 ```
 
 ## Features
