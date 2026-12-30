@@ -30,7 +30,7 @@ npx quartz plugin list
 Add a new plugin from npm or a Git repository. The plugin is installed and pinned in `quartz.lock.json` (Git plugins by commit, npm packages by version; an npm package already in `package.json` stays versioned there), and added to `quartz.config.yaml` with its default options — enabled unless the plugin is disabled by default.
 
 ```shell
-npx quartz plugin add    # an npm package, as the default config uses
+npx quartz plugin add @quartz-community/graph   # an npm package, as the default config uses
 npx quartz plugin add github:username/repo
 npx quartz plugin add username/repo   # same as github:username/repo
 ```
@@ -55,7 +55,7 @@ Local plugins are symlinked into `.quartz/plugins/`, so any changes you make to 
 
 When a branch is specified, it is stored in the lockfile. All subsequent commands (`install`, `prune`) will respect that branch automatically. Use `install --latest` to fetch the latest commit from that branch.
 
-`plugin add` will not create duplicate entries: if a plugin with the same name is already configured (for example `` when you add `github:someone/graph`), it is skipped with a hint. Remove the existing plugin first, or use `--as <name>` to install the second one under a different name. If the plugin is already present in `.quartz/plugins/` but missing from the config (e.g. after you deleted its entry by hand), `add` adds it back to the config without re-cloning.
+`plugin add` will not create duplicate entries: if a plugin with the same name is already configured (for example `@quartz-community/graph` when you add `github:someone/graph`), it is skipped with a hint. Remove the existing plugin first, or use `--as <name>` to install the second one under a different name. If the plugin is already present in `.quartz/plugins/` but missing from the config (e.g. after you deleted its entry by hand), `add` adds it back to the config without re-cloning.
 
 > [!tip]
 > `plugin add` also accepts `--concurrency` / `-c` to limit how many remote repositories are cloned and built at the same time. This is the same flag documented under [[#install]] and is useful when adding several plugins at once on low-end hardware.

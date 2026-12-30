@@ -29,7 +29,7 @@ export interface ComponentAttribution {
   component: string
 }
 
-/** Short plugin name: "" -> "graph", "github:a/b" -> "b". */
+/** Short plugin name: "@quartz-community/graph" -> "graph", "github:a/b" -> "b". */
 export function shortPluginName(pluginName: string): string {
   const cleaned = pluginName.replace(/#.*$/, "").replace(/\/+$/, "")
   return cleaned.split(/[/:]/).pop() ?? cleaned

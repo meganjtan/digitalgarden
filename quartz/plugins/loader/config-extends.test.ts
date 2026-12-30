@@ -134,7 +134,7 @@ describe("mergeQuartzConfigs", () => {
           source: "github:quartz-community/explorer",
           options: { b: 2, nested: { y: 2 } },
         } as never,
-        { source: "", enabled: false, order: 10, layout: { priority: 1 } },
+        { source: "@quartz-community/graph", enabled: false, order: 10, layout: { priority: 1 } },
         { source: "@quartz-community/comments", enabled: true },
       ],
     })
@@ -169,12 +169,12 @@ describe("mergeQuartzConfigs", () => {
     const merged = mergeQuartzConfigs(base(), {
       plugins: [
         {
-          source: "",
+          source: "@quartz-community/graph",
           options: { title: "first" },
           layout: { position: "left" },
         } as never,
         {
-          source: "",
+          source: "@quartz-community/graph",
           enabled: true,
           options: { title: "second" },
           layout: { position: "right" },
@@ -189,7 +189,7 @@ describe("mergeQuartzConfigs", () => {
     assert.strictEqual((graphs[0].options as { title?: string }).title, "first")
     // the second is appended as written
     assert.deepStrictEqual(graphs[1], {
-      source: "",
+      source: "@quartz-community/graph",
       enabled: true,
       options: { title: "second" },
       layout: { position: "right" },
@@ -198,10 +198,10 @@ describe("mergeQuartzConfigs", () => {
 
   test("across files, an entry still merges into the base's entry (not a new instance)", () => {
     const once = mergeQuartzConfigs(base(), {
-      plugins: [{ source: "", options: { title: "a" } } as never],
+      plugins: [{ source: "@quartz-community/graph", options: { title: "a" } } as never],
     })
     const twice = mergeQuartzConfigs(once, {
-      plugins: [{ source: "", options: { title: "b" } } as never],
+      plugins: [{ source: "@quartz-community/graph", options: { title: "b" } } as never],
     })
     const graphs = twice.plugins.filter((p) => String(p.source).includes("graph"))
     assert.strictEqual(graphs.length, 1)
@@ -211,7 +211,7 @@ describe("mergeQuartzConfigs", () => {
   test("null removes a plugin's options, layout or order (back to the plugin's defaults)", () => {
     const merged = mergeQuartzConfigs(base(), {
       plugins: [
-        { source: "", layout: null, order: null } as never,
+        { source: "@quartz-community/graph", layout: null, order: null } as never,
         { source: "@quartz-community/explorer", options: { nested: null } } as never,
       ],
     })
@@ -273,7 +273,7 @@ describe("resolveExtends", () => {
       {
         extends: "default",
         configuration: { pageTitle: "Mine" },
-        plugins: [{ source: "", enabled: false }],
+        plugins: [{ source: "@quartz-community/graph", enabled: false }],
       },
       path.join(root, "quartz.config.yaml"),
       { quartzRoot: root, readFile },
@@ -311,7 +311,7 @@ describe("resolveExtends", () => {
     put("presets/title.yaml", {
       extends: "default",
       configuration: { pageTitle: "Preset A", locale: "fr-FR" },
-      plugins: [{ source: "", enabled: false }],
+      plugins: [{ source: "@quartz-community/graph", enabled: false }],
     })
     put("presets/explorer.yaml", {
       extends: "default",

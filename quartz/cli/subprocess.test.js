@@ -63,7 +63,7 @@ describe("validation (#2571)", () => {
 
   test("npm package specs", () => {
     for (const ok of [
-      "",
+      "@quartz-community/graph",
       "sharp",
       "sharp@0.34.1",
       "sharp@^0.34.0",

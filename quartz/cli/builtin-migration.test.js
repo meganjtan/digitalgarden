@@ -27,7 +27,7 @@ const legacyConfig = () => ({
     },
     { source: "@quartz-community/remove-draft", enabled: true },
     { source: "@quartz-community/content-index", enabled: false },
-    { source: "", enabled: true },
+    { source: "@quartz-community/graph", enabled: true },
   ],
 })
 
@@ -36,7 +36,7 @@ describe("migrateBuiltinEntries", () => {
     const { data, changes } = migrateBuiltinEntries(legacyConfig())
     assert.deepStrictEqual(
       data.plugins.map((p) => p.source),
-      ["@quartz-community/note-properties", ""],
+      ["@quartz-community/note-properties", "@quartz-community/graph"],
     )
     // crawl-links' old default (absolute) is made explicit so behaviour does not change
     assert.deepStrictEqual(data.configuration.links, {
@@ -98,7 +98,7 @@ describe("migrateBuiltinEntries", () => {
       '  - source: "@quartz-community/crawl-links"',
       "    enabled: true",
       "  # graph view",
-      '  - source: ""',
+      '  - source: "@quartz-community/graph"',
       "    enabled: true",
       "",
     ].join("\n")

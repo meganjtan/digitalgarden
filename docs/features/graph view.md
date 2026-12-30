@@ -17,7 +17,7 @@ Quartz features a graph-view that can show both a local graph view and a global 
 The Graph View is part of the default `quartz.config.yaml`. If your config doesn't have it, add it with:
 
 ```bash
-npx quartz plugin add 
+npx quartz plugin add @quartz-community/graph
 ```
 
 This adds an entry like this to your `quartz.config.yaml`:
@@ -44,7 +44,7 @@ For example, here's what the default configuration looks like:
 
 ```yaml title="quartz.config.yaml"
 plugins:
-  - source: ""
+  - source: "@quartz-community/graph"
     enabled: true
     options:
       localGraph:

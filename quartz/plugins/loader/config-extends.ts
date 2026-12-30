@@ -21,7 +21,7 @@ import type {
  * plugins:
  *   - source: "@quartz-community/explorer"
  *     options: { folderDefaultState: open }
- *   - source: ""
+ *   - source: "@quartz-community/graph"
  *     enabled: false
  * ```
  *
