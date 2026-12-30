@@ -1,9 +1,6 @@
 ---
-title: Megan Tan
-description: Notes and ideas
+title: Home
 draft: false
-tags:
-  - example-tag
 date: 2026-12-29
 ---
 
